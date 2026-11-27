@@ -267,7 +267,7 @@ SEL = selection(json.dumps(rule_from(P), sort_keys=True))
 
 W = weights_from(P)
 SHORT = {'EZ': 'Eurozone stocks', 'US': 'US stocks', 'GOV': 'Govt bonds', 'CORP': 'Corp bonds', 'GOLD': 'Gold'}
-st.markdown('**Weights:** ' + ' · '.join(f'{SHORT[k]} {v:.0%}' for k, v in W.items())
+st.markdown('**Weights:** ' + ', '.join(f'{SHORT[k]} {v:.0%}' for k, v in W.items())
             + (' *(base case)*' if IS_BASE else ''))
 
 R_ALL = R.copy()
@@ -549,11 +549,12 @@ quarter-ends. All income is paid out to the family; capital is never sold to fun
 (euro area 3-month rate, euro area HICP, US 3-month T-bill). Universe: {len(D['meta'])} MSCI EMU constituents
 (iShares Core MSCI EMU holdings, 25 Nov 2026). Sample: first selection December 2013, monthly returns
 January 2014 – October 2026. Instruments used: {', '.join(f'{k} = {v}' for k, v in T.items() if v)}.
+Data source in this app: {D.get('source', 'live download')}.
 {' '.join(D['notes'])}
 
 **Consistency with the notebook.** The app imports the same `evergreen_core.py` as the notebook; data preparation
-is copied from the notebook in `app_data.py`. With every setting on the base case, the app reproduces the
-notebook's numbers.
+is copied from the notebook in `app_data.py`. The app reads the market data the notebook downloaded for the
+prospectus (frozen in `data/snapshot/`), so with every setting on the base case it shows exactly the prospectus numbers.
 
 **Limitations.**
 - *Survivorship bias:* the universe is today's constituents; the 1/N diagnostic measures this.
@@ -566,6 +567,6 @@ notebook's numbers.
 
 **Links.** Source code and notebook: [github.com/NiklasWMueller2404/evergreen-family-income](https://github.com/NiklasWMueller2404/evergreen-family-income)
 
-Group BE · Nova SBE 2270 Financial Modeling · 2026/27. *For academic purposes only. Not investment advice.
+Group BE, Nova SBE 2270 Financial Modeling, 2026/27. *For academic purposes only. Not investment advice.
 Past performance is not a reliable indicator of future results.*
 """)

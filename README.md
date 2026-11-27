@@ -1,7 +1,7 @@
 # Evergreen Family Income
 
 **Dividends to live on. Capital to pass on.**
-Group BE · Nova SBE 2270 Financial Modeling · Group assignment 2026/27
+Group BE, Nova SBE 2270 Financial Modeling, group assignment 2026/27
 
 A rules-based multi-asset income portfolio for a European single-family office: 30% Eurozone dividend stocks selected by our own rule, 30% US dividend aristocrats (SPYD), 20% euro government bonds, 15% euro corporate bonds and 5% gold. All income is paid out to the family, and capital is never sold to fund spending.
 
@@ -12,6 +12,7 @@ A rules-based multi-asset income portfolio for a European single-family office: 
 | `notebook/Evergreen_backtest.ipynb` | Full backtest; reproduces every number, table and figure in the prospectus |
 | `evergreen_core.py` | Core functions (selection rule, simulation, performance measures), shared by the notebook and the app |
 | `data/universe_msci_emu.csv` | Stock universe: MSCI EMU constituents mapped to Yahoo Finance tickers |
+| `data/snapshot/` | Frozen copy of the market data behind the prospectus (written by notebook section 12) |
 | `streamlit_app.py` | Streamlit app: change the strategy's assumptions and compare with the base case and benchmarks |
 | `app_data.py` | Data preparation and portfolio set-up for the app, copied from notebook sections 2–7 |
 | `requirements.txt` | Python dependencies (notebook and app) |
@@ -21,7 +22,7 @@ A rules-based multi-asset income portfolio for a European single-family office: 
 1. Open `notebook/Evergreen_backtest.ipynb` in Google Colab: *File → Open notebook → GitHub*, paste `https://github.com/NiklasWMueller2404/evergreen-family-income`.
 2. *Runtime → Run all*. The first run takes about 5 minutes.
 
-All market data is downloaded at run time through APIs: Yahoo Finance via `yfinance` (prices, dividends, ETF distributions, EUR/USD) and FRED (euro area 3-month rate, euro area HICP, US 3-month T-bill). The only file read from this repository is the universe list. The sample runs from the first selection on 31 Dec 2013 to 31 Oct 2026 (monthly), with dates set explicitly in section 2 of the notebook.
+All market data is downloaded at run time through APIs: Yahoo Finance via `yfinance` (prices, dividends, ETF distributions, EUR/USD) and FRED (euro area 3-month rate, euro area HICP, US 3-month T-bill). The notebook also reads the universe list and the frozen data snapshot from this repository: it compares each fresh download with the snapshot and reports whether the data still match the prospectus, and it uses the snapshot only if an API cannot be reached. The sample runs from the first selection on 31 Dec 2013 to 31 Oct 2026 (monthly), with dates set explicitly in section 2 of the notebook.
 
 ## Stock universe
 
@@ -41,7 +42,7 @@ All market data is downloaded at run time through APIs: Yahoo Finance via `yfina
 
 The app uses the same portfolio names as the notebook (B1 Policy twin, B2 60/40, B3 Dividend ETF, 1/N diagnostic).
 
-**Consistency with the notebook.** All calculations use `evergreen_core.py`, the same module the notebook writes in section 1. `app_data.py` copies the notebook's parameters, data preparation and portfolio set-up (sections 2–7; each part names its notebook cell). With all settings on the base case, the app reproduces the notebook's monthly returns and performance tables exactly. **`evergreen_core.py` must stay identical to the code in section 1 of the notebook, and `app_data.py` must follow sections 2–7. If you change one, change the other.**
+**Consistency with the notebook.** All calculations use `evergreen_core.py`, the same module the notebook writes in section 1. The app reads the market data from `data/snapshot/`, the frozen data behind the prospectus, so it shows exactly the prospectus numbers and does not depend on Yahoo Finance being reachable from Streamlit Cloud. `app_data.py` copies the notebook's parameters, data preparation and portfolio set-up (sections 2–7; each part names its notebook cell). With all settings on the base case, the app reproduces the notebook's monthly returns and performance tables exactly. **`evergreen_core.py` must stay identical to the code in section 1 of the notebook, and `app_data.py` must follow sections 2–7. If you change one, change the other.**
 
 ### Run the app locally
 
@@ -50,7 +51,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-The first start downloads all market data from Yahoo Finance and FRED (about a minute) and stores it in `evergreen_cache/`; after that each new scenario takes about 10 seconds.
+With `data/snapshot/` in place the app starts without any download; each new scenario takes about 10 seconds. Without the snapshot it downloads all data from Yahoo Finance and FRED on the first start (about a minute).
 
 ### Deploy
 
@@ -58,6 +59,13 @@ Streamlit Community Cloud: *Create app* → this repository → branch `main` �
 
 ## Group BE
 
-Tobias de Maddalena · Nando Baumann · Felix Löhnert · Niklas Müller · Lieke [surname] · Morris [surname]
+| Member | Student ID |
+|---|---|
+| Niklas Müller | 82937 |
+| Felix Löhnert | 82917 |
+| Morris Bader | 79736 |
+| Lieke Wassink | 77930 |
+| Nando Baumann | 80105 |
+| Tobias de Maddalena | 81509 |
 
 *For academic purposes only. Not investment advice. Past performance is not a reliable indicator of future results.*

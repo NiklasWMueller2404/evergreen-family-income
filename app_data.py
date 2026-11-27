@@ -8,6 +8,7 @@ shared with the notebook and must not be changed here.
     Notebook section 2 (cell 5)   -> parameters: START_DATA, START, END, W0, WEIGHTS, RULE, CFG, INSTR, FRED
     Notebook section 3 (cell 7)   -> ASSUMPTIONS for the planning tables
     Notebook section 4 (cells 9-10) -> load_market_data(): universe, prices, instruments, FRED, hedged US
+                                       (reads data/snapshot/ from notebook section 12 if present)
     Notebook section 6 (cell 14)  -> selection(): yearly stock selection
     Notebook section 7 (cell 16)  -> fixed(), sleeve(), five_sleeves(), portfolio specs
 
@@ -64,7 +65,7 @@ ASSUMPTIONS = dict(
           [0.10, 0.10, 0.10, 0.10, 1.00]],
     inflation=0.02, costs=0.0015,
     sources={'Eurozone dividend stocks': {'Expected return': 0.065, 'Income': 0.045},
-             'US dividend growers': {'Expected return': 0.060, 'Income': 0.028},
+             'US dividend aristocrats (high yield)': {'Expected return': 0.060, 'Income': 0.028},
              'Euro government bonds': {'Expected return': 0.039, 'Income': 0.027},
              'Euro corporate bonds': {'Expected return': 0.035, 'Income': 0.030},
              'Euro high yield (not held)': {'Expected return': 0.046, 'Income': 0.058},
@@ -81,6 +82,14 @@ SUFFIX = {'.DE': 'Germany', '.PA': 'France', '.MI': 'Italy', '.MC': 'Spain', '.A
           '.BR': 'Belgium', '.HE': 'Finland', '.VI': 'Austria', '.LS': 'Portugal', '.IR': 'Ireland'}
 
 CACHE = ROOT / 'evergreen_cache'
+SNAPSHOT = ROOT / 'data' / 'snapshot'      # frozen market data written by notebook section 12
+
+
+def _snapshot(name):
+    """Read one file of the frozen data snapshot (same data the prospectus numbers come from)."""
+    df = pd.read_csv(SNAPSHOT / f'{name}.csv.gz', index_col=0, float_precision='round_trip')
+    df.index = pd.PeriodIndex(df.index, freq='M')
+    return df
 
 
 def _cached(name, fn):
@@ -102,7 +111,13 @@ def load_market_data():
     meta = meta[['name', 'sector', 'country']]
 
     ALL = list(meta.index) + sorted({t for c in INSTR.values() for t in c}) + [US_PROXY, FX]
-    close_raw, div_m = _cached('prices', lambda: dc.download_prices(ALL, START_DATA, END))
+    # The app uses the frozen snapshot if it is in the repository, so it shows exactly the prospectus
+    # numbers and does not depend on Yahoo being reachable from the server. Otherwise: live download.
+    use_snapshot = (SNAPSHOT / 'close.csv.gz').exists()
+    if use_snapshot:
+        close_raw, div_m = _snapshot('close'), _snapshot('dividends')
+    else:
+        close_raw, div_m = _cached('prices', lambda: dc.download_prices(ALL, START_DATA, END))
     close_raw, div_m = close_raw.copy(), div_m.copy()
     full_idx = pd.period_range(close_raw.index.min(), END, freq='M')
     close_raw, div_m = close_raw.reindex(full_idx), div_m.reindex(full_idx).fillna(0.0)
@@ -132,7 +147,11 @@ def load_market_data():
         if T[k] is None:
             raise RuntimeError(f'{k}: no usable ticker in {INSTR[k]} - Yahoo Finance data incomplete')
 
-    rate, hicp, us_rate = (_cached(f'fred_{v}', lambda v=v: dc.load_fred(v)) for v in FRED.values())
+    if use_snapshot:
+        fred = _snapshot('fred')
+        rate, hicp, us_rate = (fred[c].dropna() for c in ['rf', 'hicp', 'us_rate'])
+    else:
+        rate, hicp, us_rate = (_cached(f'fred_{v}', lambda v=v: dc.load_fred(v)) for v in FRED.values())
     r_eur_ann = (rate.reindex(full_idx).ffill() / 100).shift(1)
     r_usd_ann = (us_rate.reindex(full_idx).ffill() / 100).shift(1)
     rf = r_eur_ann / 12
@@ -144,7 +163,8 @@ def load_market_data():
     PX = close_raw.ffill()
     LAST_VALID = {k: close_raw[k].last_valid_index() for k in meta.index}
     etfs = {v for v in T.values() if v} | {'US_HEDGED', 'SDY_EUR', RULE['fallback']}
-    return dict(meta=meta, close_raw=close_raw, div_m=div_m, PX=PX, LAST_VALID=LAST_VALID, T=T,
+    return dict(source='frozen snapshot (data/snapshot)' if use_snapshot else 'live download (Yahoo Finance, FRED)',
+                meta=meta, close_raw=close_raw, div_m=div_m, PX=PX, LAST_VALID=LAST_VALID, T=T,
                 notes=notes, failed=failed, rf=rf, cpi=cpi, etfs=etfs, country=meta['country'].to_dict())
 
 
