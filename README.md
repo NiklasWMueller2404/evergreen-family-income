@@ -30,6 +30,10 @@ All market data is downloaded at run time through APIs: Yahoo Finance via `yfina
 
 ## App
 
+**Live app:** https://evergreen-family-income-be.streamlit.app
+
+**Repository:** https://github.com/NiklasWMueller2404/evergreen-family-income
+
 `streamlit_app.py` lets the user change the strategy's assumptions and immediately see the backtest, the benchmark comparison and all performance measures. Every setting starts at the **base case** of the prospectus, and *Reset to base case* restores it.
 
 **Adjustable assumptions:** allocation (equity share 40–80% or custom weights), US currency hedge, the Eurozone stock rule (dividend record: base case / strict / lenient, number of stocks, sector and country caps, loser filter, holdings buffer), rebalancing bands, trading costs, and the payout rule (all income or smoothed).

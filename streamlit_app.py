@@ -23,7 +23,7 @@ NAVY, GOLD, GREY, TEAL, RED, SAND = '#0B3C5D', '#C9A227', '#9AA5B1', '#328CC1', 
 COLORS = {'Your scenario': NAVY, 'Base case': GOLD, 'B1 Policy twin': SAND, 'B2 60/40': GREY,
           'B3 Dividend ETF': TEAL, '1/N diagnostic': RED}
 BENCH = ['B1 Policy twin', 'B2 60/40', 'B3 Dividend ETF', '1/N diagnostic']
-SLEEVE_NAMES = {'EZ': 'Eurozone stocks (our rule)', 'US': 'US dividend stocks (SPYD)',
+SLEEVE_NAMES = {'EZ': 'Eurozone stocks (our rule)', 'US': 'US dividend aristocrats (SPYD)',
                 'GOV': 'Euro government bonds', 'CORP': 'Euro corporate bonds', 'GOLD': 'Gold'}
 CUSTOM = ['EZ', 'US', 'GOV', 'CORP', 'GOLD']
 
@@ -266,7 +266,7 @@ with st.spinner('Running the backtest for your scenario…'):
 SEL = selection(json.dumps(rule_from(P), sort_keys=True))
 
 W = weights_from(P)
-SHORT = {'EZ': 'Eurozone stocks', 'US': 'US stocks', 'GOV': 'Govt bonds', 'CORP': 'Corp bonds', 'GOLD': 'Gold'}
+SHORT = {'EZ': 'Eurozone stocks', 'US': 'US dividend aristocrats', 'GOV': 'Govt bonds', 'CORP': 'Corp bonds', 'GOLD': 'Gold'}
 st.markdown('**Weights:** ' + ', '.join(f'{SHORT[k]} {v:.0%}' for k, v in W.items())
             + (' *(base case)*' if IS_BASE else ''))
 
