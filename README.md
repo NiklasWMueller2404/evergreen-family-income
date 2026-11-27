@@ -61,6 +61,10 @@ With `data/snapshot/` in place the app starts without any download; each new sce
 
 Streamlit Community Cloud: *Create app* → this repository → branch `main` → main file `streamlit_app.py`.
 
+## Use of generative AI
+
+Claude (Anthropic) was used to write up and challenge the strategy paper, to write the notebook, `evergreen_core.py` and the app, to map the index holdings to Yahoo tickers and to draft prospectus text. The investment idea and all design decisions are the group's. How the outputs were checked is described in section 14 of the notebook.
+
 ## Group BE
 
 | Member | Student ID |
