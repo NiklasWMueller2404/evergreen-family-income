@@ -53,16 +53,18 @@ NEEDS_DIST = {'US', 'GOV', 'CORP', 'EZ_ETF', 'SP500', 'DIV30', 'LINK'}
 US_PROXY, FX = 'SDY', 'EURUSD=X'
 FRED = {'rf': 'IR3TIB01EZM156N', 'hicp': 'CP0000EZ19M086NEST', 'us_rate': 'TB3MS'}
 
-# ---------- planning assumptions (notebook cell 7) ----------
+# ---------- planning assumptions (notebook section 3; correlations from section 5) ----------
 ASSUMPTIONS = dict(
     exp_return={'EZ': 0.065, 'US': 0.060, 'GOV': 0.039, 'CORP': 0.035, 'GOLD': 0.020},
     income={'EZ': 0.045, 'US': 0.028, 'GOV': 0.027, 'CORP': 0.030, 'GOLD': 0.000},
     vol={'EZ': 0.17, 'US': 0.15, 'GOV': 0.05, 'CORP': 0.045, 'GOLD': 0.15},
-    corr=[[1.00, 0.65, 0.10, 0.40, 0.10],
-          [0.65, 1.00, 0.10, 0.40, 0.10],
-          [0.10, 0.10, 1.00, 0.90, 0.10],
-          [0.40, 0.40, 0.90, 1.00, 0.10],
-          [0.10, 0.10, 0.10, 0.10, 1.00]],
+    # correlations estimated in notebook section 5 (monthly ETF returns, Jan 2012 - Oct 2026, rounded)
+    #       EZ     US    GOV   CORP   GOLD
+    corr=[[ 1.00,  0.55, 0.21, 0.46, -0.09],
+          [ 0.55,  1.00, 0.26, 0.43, -0.02],
+          [ 0.21,  0.26, 1.00, 0.82,  0.23],
+          [ 0.46,  0.43, 0.82, 1.00,  0.21],
+          [-0.09, -0.02, 0.23, 0.21,  1.00]],
     inflation=0.02, costs=0.0015,
     sources={'Eurozone dividend stocks': {'Expected return': 0.065, 'Income': 0.045},
              'US dividend aristocrats (high yield)': {'Expected return': 0.060, 'Income': 0.028},
