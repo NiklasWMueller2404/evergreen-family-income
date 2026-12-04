@@ -46,7 +46,7 @@ All market data is downloaded at run time through APIs: Yahoo Finance via `yfina
 
 The app uses the same portfolio names as the notebook (B1 Policy twin, B2 60/40, B3 Dividend ETF, 1/N diagnostic).
 
-**Consistency with the notebook.** All calculations use `evergreen_core.py`, the same module the notebook writes in section 1. The app reads the market data from `data/snapshot/`, the frozen data behind the prospectus, so it shows exactly the prospectus numbers and does not depend on Yahoo Finance being reachable from Streamlit Cloud. `app_data.py` copies the notebook's parameters, data preparation and portfolio set-up (sections 2–7; each part names its notebook cell). With all settings on the base case, the app reproduces the notebook's monthly returns and performance tables exactly. **`evergreen_core.py` must stay identical to the code in section 1 of the notebook, and `app_data.py` must follow sections 2–7. If you change one, change the other.**
+**Consistency with the notebook.** All calculations use `evergreen_core.py`, the same module the notebook writes in section 1. The app reads the market data from `data/snapshot/`, the frozen data behind the prospectus, so it shows exactly the prospectus numbers and does not depend on Yahoo Finance being reachable from Streamlit Cloud. `app_data.py` copies the notebook's parameters, data preparation and portfolio set-up (sections 2–7; each part names its notebook cell). With all settings on the base case, the app reproduces the notebook's monthly returns and performance tables to displayed precision. **`evergreen_core.py` must stay identical to the code in section 1 of the notebook, and `app_data.py` must follow sections 2–7. If you change one, change the other.**
 
 ### Run the app locally
 
