@@ -9,8 +9,8 @@ shared with the notebook and must not be changed here.
     Notebook section 3 (cell 7)   -> ASSUMPTIONS for the planning tables
     Notebook section 4 (cells 9-10) -> load_market_data(): universe, prices, instruments, FRED, hedged US
                                        (reads data/snapshot/ from notebook section 12 if present)
-    Notebook section 6 (cell 14)  -> selection(): yearly stock selection
-    Notebook section 7 (cell 16)  -> fixed(), sleeve(), five_sleeves(), portfolio specs
+    Notebook section 6 (cell 16)  -> selection(): yearly stock selection
+    Notebook section 7 (cell 18)  -> fixed(), sleeve(), five_sleeves(), portfolio specs
 
 If you change one of these cells in the notebook, change the matching part here as well.
 """
